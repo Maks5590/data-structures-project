@@ -23,19 +23,19 @@ class Stack:
         """
         Метод для добавления элемента на вершину стека
 
-        :param data: данные, которые будут добавлены на вершину стека
+        :param data: данные, которые будут добавлены в стек
         """
         new_node = Node(data, self.top)
         self.top = new_node
 
     def pop(self):
         """
-        Метод для удаления элемента с вершины стека и его возвращения
+        Метод для удаления элемента с вершины стека. Возвращает данные удаленного элемента.
 
         :return: данные удаленного элемента
         """
         if self.top is None:
-            return None
+            raise Exception('Stack is empty')
         data = self.top.data
         self.top = self.top.next_node
         return data
