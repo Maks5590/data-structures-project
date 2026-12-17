@@ -1,22 +1,22 @@
 class Node:
-    """Класс для узла очереди"""
+    """Class for queue node."""
 
     def __init__(self, data, next_node=None):
-        """Конструктор класса Node."""
+        """Constructor."""
         self.data = data
         self.next_node = next_node
 
 
 class Queue:
-    """Класс для очереди"""
+    """Class for queue."""
 
     def __init__(self):
-        """Конструктор класса Queue"""
+        """Constructor."""
         self.head = None
         self.tail = None
 
     def enqueue(self, data):
-        """Метод для добавления элемента в очередь."""
+        """Add element to queue."""
         new_node = Node(data)
         if self.head is None:
             self.head = new_node
@@ -26,9 +26,9 @@ class Queue:
             self.tail = new_node
 
     def dequeue(self):
-        """Метод для удаления элемента из очереди."""
+        """Remove element from queue. Returns None if empty."""
         if self.head is None:
-            raise Exception('Queue is empty')
+            return None
         data = self.head.data
         self.head = self.head.next_node
         if self.head is None:
@@ -36,7 +36,7 @@ class Queue:
         return data
 
     def __str__(self):
-        """Магический метод для строкового представления объекта."""
+        """String representation."""
         result = []
         node = self.head
         while node is not None:
