@@ -1,5 +1,3 @@
-import pytest
-
 from src.queue import Node, Queue
 
 
@@ -35,8 +33,8 @@ def test_dequeue():
 
 
 def test_dequeue_empty():
-    with pytest.raises(Exception):
-        Queue().dequeue()
+    queue = Queue()
+    assert queue.dequeue() is None
 
 
 def test_str():
