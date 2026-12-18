@@ -1,4 +1,43 @@
-"""Здесь надо написать тесты с использованием unittest для модуля linked_list."""
+from src.linked_list import Node, LinkedList
+
+
+def test_node_creation():
+    node = Node('data1')
+    assert node.data == 'data1'
+    assert node.next_node is None
+
+
+def test_linked_list_init():
+    ll = LinkedList()
+    assert ll.head is None
+    assert ll.tail is None
+
+
+def test_insert_beginning():
+    ll = LinkedList()
+    ll.insert_beginning('data1')
+    ll.insert_beginning('data2')
+    assert ll.head.data == 'data2'
+    assert ll.head.next_node.data == 'data1'
+    assert ll.tail.data == 'data1'
+
+
+def test_insert_at_end():
+    ll = LinkedList()
+    ll.insert_at_end('data1')
+    ll.insert_at_end('data2')
+    ll.insert_at_end('data3')
+    assert ll.head.data == 'data1'
+    assert ll.tail.data == 'data3'
+    assert ll.tail.next_node is None
+
+
+def test_str():
+    ll = LinkedList()
+    assert str(ll) == ' -> None'
+    ll.insert_at_end('data1')
+    ll.insert_at_end('data2')
+    assert str(ll) == 'data1 -> data2 -> None'
 
 
 def test_to_list():
