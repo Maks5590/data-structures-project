@@ -18,4 +18,4 @@ jobs:
       - name: Run Flake8
         run: flake8 src tests --max-line-length=120 --ignore=W293,W391,E303
       - name: Check main.py output
-        run: PYTHONPATH=. python homework-4/main.py
+        run: PYTHONPATH=. python homework-5/main.py
