@@ -31,3 +31,24 @@ class LinkedList:
             result.append(str(node.data))
             node = node.next_node
         return ' -> '.join(result) + ' -> None'
+
+    def to_list(self):
+        """Return a list with all data from the linked list."""
+        result = []
+        node = self.head
+        while node is not None:
+            result.append(node.data)
+            node = node.next_node
+        return result
+
+    def get_data_by_id(self, search_id):
+        """Return the first dict with 'id' key matching search_id."""
+        node = self.head
+        while node is not None:
+            try:
+                if node.data['id'] == search_id:
+                    return node.data
+            except TypeError:
+                print('Данные не являются словарём')
+            node = node.next_node
+        return None
